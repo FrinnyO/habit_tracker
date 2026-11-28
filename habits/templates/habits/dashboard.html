@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои привычки</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+<main class="container" style="max-width: 800px; margin-top: 30px;">
+    <nav>
+        <ul><li><strong>Трекер привычек</strong></li></ul>
+        <ul>
+            <li>Привет, {{ request.user.username }}!</li>
+            <li>
+                <form action="{% url 'logout' %}" method="post" style="margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit" class="outline secondary" style="padding: 5px 12px;">Выйти</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+
+    <article>
+        <h4>Уведомления в Telegram</h4>
+        {% if profile.telegram_chat_id %}
+            <p style="color: #2ecc71;">✅ Telegram привязан (Chat ID: {{ profile.telegram_chat_id }})</p>
+        {% else %}
+            <p>Нажми на кнопку ниже и запусти бота, чтобы получать напоминания:</p>
+            <a href="{{ tg_link }}" target="_blank" role="button">Привязать Telegram-бота</a>
+        {% endif %}
+    </article>
+
+    <article>
+        <h4>Добавить новую привычку</h4>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Добавить</button>
+        </form>
+    </article>
+
+    <h4>Мои активные привычки</h4>
+    {% if habits %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Привычка</th>
+                    <th>Интервал (мин.)</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for habit in habits %}
+                <tr>
+                    <td>{{ habit.title }}</td>
+                    <td>Каждые {{ habit.reminder_interval }} {{ habit.get_reminder_unit_display }}</td>
+                    <td>
+                        <form action="{% url 'delete_habit' habit.id %}" method="post" style="margin: 0;">
+                            {% csrf_token %}
+                            <button type="submit" class="outline contrast" style="padding: 4px 10px;">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Пока нет ни одной привычки. Добавь первую выше!</p>
+    {% endif %}
+</main>
+</body>
+</html>
