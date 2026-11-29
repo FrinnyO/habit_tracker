@@ -1,5 +1,4 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from .models import Habit, UserProfile
@@ -21,7 +20,6 @@ def register(request):
     else:
         form = RegisterForm()
     return render(request, 'habits/register.html', {'form': form})
-
 
 @login_required
 def dashboard(request):

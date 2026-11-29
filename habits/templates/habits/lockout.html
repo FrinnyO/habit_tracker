@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход временно ограничен</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+  <main class="container" style="max-width: 540px; padding-top: 4rem;">
+    <article>
+      <header>
+        <h2 style="margin-bottom: 0.25rem;">Слишком много попыток входа</h2>
+        <small>Защита от подбора пароля сработала</small>
+      </header>
+
+      <p>
+        Доступ к входу временно приостановлен из-за нескольких неудачных попыток авторизации.
+      </p>
+      <p>
+        Подождите немного и попробуйте снова. Если вы забыли пароль или блокировка мешает проверке — обратитесь к администратору.
+      </p>
+
+      <footer>
+        <a href="{% url 'login' %}" role="button" class="secondary">Вернуться на страницу входа</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
