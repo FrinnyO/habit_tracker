@@ -153,3 +153,4 @@ if not DEBUG:
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
 
+BOT_API_SECRET = os.getenv("BOT_API_SECRET", "").strip()
